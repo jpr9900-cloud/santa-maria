@@ -1,0 +1,77 @@
+EXPENDIO DE PAN SANTA MARÍA — Venta + Control
+==============================================
+
+QUÉ HAY EN ESTA CARPETA
+  venta/    App para el teléfono de cada empleada (cobrar, existencias, caja, cierre).
+  control/  App para ti: ves en vivo ventas, caja y pan de TODOS los teléfonos.
+  shared/   config.js (tu conexión a Firebase) y sync.js (no se toca).
+  index.html  Página de inicio con las dos apps.
+
+Puedes usar Venta en 1, 3, 5 o los teléfonos que quieras: a cada uno ponle un nombre
+distinto en Productos → "Este teléfono" (Caja 1, Caja 2, Mostrador…). Control también
+lo puedes abrir en varios teléfonos.
+
+---------------------------------------------------------------
+PASO 1 · FIREBASE (gratis, 10 min, en computadora)
+---------------------------------------------------------------
+1. Entra a https://console.firebase.google.com con tu cuenta de Google.
+2. "Agregar proyecto" → nombre: santa-maria → sin Google Analytics → Crear.
+3. Menú izquierdo: Compilación → Authentication → Comenzar → pestaña
+   "Método de acceso" → "Anónimo" → Habilitar → Guardar.
+4. Compilación → Firestore Database → Crear base de datos →
+   ubicación: nam5 (Estados Unidos) → "Comenzar en modo de producción" → Crear.
+5. En Firestore, pestaña "Reglas", borra todo, pega esto y da Publicar:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tiendas/{tienda}/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+6. Engrane (arriba a la izquierda) → Configuración del proyecto → abajo en
+   "Tus apps" toca el ícono </> (Web) → apodo: santa-maria → Registrar app.
+   Te muestra un bloque "const firebaseConfig = { apiKey: ..., ... }".
+7. Abre shared/config.js con el Bloc de notas y reemplaza los valores
+   (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId)
+   con los tuyos. NO cambies la línea TIENDA. Guarda.
+
+---------------------------------------------------------------
+PASO 2 · PUBLICARLA EN INTERNET (gratis, GitHub Pages)
+---------------------------------------------------------------
+1. Crea una cuenta en https://github.com (si no tienes).
+2. "New repository" → nombre: santa-maria → Public → Create.
+3. "uploading an existing file" → arrastra TODO el contenido de esta carpeta
+   (index.html, venta, control, shared) → Commit changes.
+4. Settings → Pages → Branch: main / (root) → Save. Espera 1–2 minutos.
+5. Tus direcciones quedan así (cambia TUUSUARIO):
+      Venta:   https://TUUSUARIO.github.io/santa-maria/venta/
+      Control: https://TUUSUARIO.github.io/santa-maria/control/
+6. En Firebase → Authentication → Configuración → Dominios autorizados →
+   Agregar dominio: TUUSUARIO.github.io
+
+(Alternativa sin GitHub: https://app.netlify.com/drop y arrastras la carpeta.)
+
+---------------------------------------------------------------
+PASO 3 · INSTALAR EN LOS TELÉFONOS (ícono en la pantalla)
+---------------------------------------------------------------
+Android (Chrome): abre la dirección → menú ⋮ → "Instalar app" o
+                  "Agregar a pantalla principal".
+iPhone (Safari):  abre la dirección → botón Compartir → "Agregar a inicio".
+- Teléfono(s) de empleada: instala VENTA. En Productos pon el nombre del
+  equipo y tu número de WhatsApp.
+- Tu teléfono: instala CONTROL. Activa "Avisar con sonido" si quieres.
+
+CÓMO FUNCIONA
+- Cada venta, cancelación, llegada de pan, "pidieron y no hubo", cambio de
+  precio y cierre llega a Control en segundos.
+- Sin internet la venta sigue funcionando y se envía cuando regresa la señal.
+- Al cerrar turno se abre WhatsApp con el reporte para enviártelo.
+- Control debe estar abierto para sonar; si está cerrado, al abrirlo ves todo.
+- Para ver Control con datos de ejemplo: agrega ?demo al final de la dirección.
+
+PARA CAMBIAR EL LOGO
+- Reemplaza venta/logo.svg (o pon logo.png y cambia el nombre en index.html)
+  y los íconos icon-192.png, icon-512.png, apple-touch-icon.png.
