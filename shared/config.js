@@ -1,12 +1,9 @@
-// ===== CONFIGURACIÓN DE FIREBASE (la misma para Venta y Control) =====
-// Pega aquí lo que Firebase te da en: Configuración del proyecto > Tus apps > Configuración del SDK (Config)
 window.FIREBASE_CONFIG = {
-  apiKey: "PEGA_AQUI_TU_apiKey",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyA25qZGMzqqLEkF2yWJWtQCD8Yeu6Z8cD0",
+  authDomain: "santa-maria-635e7.firebaseapp.com",
+  projectId: "santa-maria-635e7",
+  storageBucket: "santa-maria-635e7.firebasestorage.app",
+  messagingSenderId: "205495262717",
+  appId: "1:205495262717:web:2e2d7e310759b3741ecd94"
 };
-// Código secreto de tu tienda. No lo compartas. Debe ser igual en las dos apps (este mismo archivo).
 window.TIENDA = "santa-maria-951d8137878a5edd";
